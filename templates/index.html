@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GeoQuiz România</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <main class="page">
+        <section class="quiz-card">
+
+            {% if screen == "start" %}
+
+                <p class="eyebrow">GeoQuiz România</p>
+
+                <h1>Testează-ți cunoștințele despre România</h1>
+
+                <p class="intro-text">
+                    Vei primi câte o întrebare pentru fiecare județ.
+                    Ai o singură încercare pentru fiecare răspuns.
+                </p>
+
+                <form method="post" class="answer-form">
+                    <label for="player_name">
+                        Cum te numești?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="player_name"
+                        name="player_name"
+                        placeholder="Exemplu: Roxana"
+                        autocomplete="name"
+                        autofocus
+                        required
+                    >
+
+                    <button type="submit">
+                        Începe jocul
+                    </button>
+                </form>
+
+            {% elif screen == "game" %}
+
+                <p class="eyebrow">GeoQuiz România</p>
+
+                <p class="welcome-message">
+                    Bună, {{ player_name }}! Hai să începem.
+                </p>
+
+                <div class="progress-row">
+                    <span>
+                        Întrebarea {{ question_number }} din {{ total }}
+                    </span>
+
+                    <span>
+                        Scor: {{ score }}
+                    </span>
+                </div>
+
+                <div class="progress-bar">
+                    <div
+                        class="progress-fill"
+                        style="width: {{ ((question_number - 1) / total) * 100 }}%;"
+                    ></div>
+                </div>
+
+                <h1>
+                    Care este reședința județului
+                    <span class="county-name">{{ county }}</span>?
+                </h1>
+
+                <form method="post" class="answer-form">
+                    <label for="answer">
+                        Răspunsul tău:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="answer"
+                        name="answer"
+                        placeholder="Scrie reședința"
+                        autocomplete="off"
+                        autofocus
+                        required
+                    >
+
+                    <button type="submit">
+                        Trimite răspunsul
+                    </button>
+                </form>
+
+                <p class="attempt-note">
+                    Ai o singură încercare pentru această întrebare.
+                </p>
+
+            {% elif screen == "finished" %}
+
+                <p class="eyebrow">Joc terminat</p>
+
+                <h1>
+                    Felicitări, {{ player_name }}! 🎉
+                </h1>
+
+                <p class="final-score">
+                    Scorul tău este:
+                    <strong>{{ score }}/{{ total }}</strong>
+                </p>
+
+                {% if wrong_answers %}
+
+                    <section class="mistakes-section">
+                        <h2>Răspunsuri de revăzut</h2>
+
+                        <div class="mistakes-list">
+                            {% for mistake in wrong_answers %}
+                                <article class="mistake-card">
+                                    <h3>{{ mistake.county }}</h3>
+
+                                    <p>
+                                        Răspunsul tău:
+                                        <strong>{{ mistake.user_answer }}</strong>
+                                    </p>
+
+                                    <p>
+                                        Răspunsul corect:
+                                        <strong>{{ mistake.correct_answer }}</strong>
+                                    </p>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+
+                {% else %}
+
+                    <p class="perfect-score">
+                        Ai răspuns corect la toate întrebările!
+                    </p>
+
+                {% endif %}
+
+                <form action="{{ url_for('restart') }}" method="post">
+                    <button type="submit">
+                        Joacă din nou
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </section>
+    </main>
+</body>
+</html>

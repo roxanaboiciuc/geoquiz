@@ -1,0 +1,250 @@
+:root {
+    --background: #111317;
+    --card-background: #1b1e24;
+    --card-border: #30343c;
+    --text: #f4f5f7;
+    --muted-text: #a9afb9;
+    --accent: #d9e2f2;
+    --accent-dark: #1c2430;
+    --error: #ffb4b4;
+    --error-background: #3a2024;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top, #29303b 0%, transparent 40%),
+        var(--background);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.quiz-card {
+    width: min(100%, 680px);
+    padding: clamp(28px, 6vw, 56px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    background: rgba(27, 30, 36, 0.94);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.eyebrow {
+    margin: 0 0 16px;
+    color: var(--muted-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 32px 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+}
+
+.county-name {
+    display: block;
+    margin-top: 10px;
+    color: var(--accent);
+}
+
+.progress-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--muted-text);
+    font-size: 0.9rem;
+}
+
+.progress-bar {
+    height: 8px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #30343c;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 250ms ease;
+}
+
+.answer-form {
+    display: grid;
+    gap: 14px;
+}
+
+.answer-form label {
+    color: var(--muted-text);
+    font-weight: 600;
+}
+
+.answer-form input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    outline: none;
+    color: var(--text);
+    background: #12151a;
+}
+
+.answer-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(217, 226, 242, 0.12);
+}
+
+button {
+    margin-top: 4px;
+    padding: 15px 20px;
+    border: 0;
+    border-radius: 12px;
+    color: var(--accent-dark);
+    background: var(--accent);
+    font-weight: 750;
+    cursor: pointer;
+    transition:
+        transform 150ms ease,
+        opacity 150ms ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.feedback {
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-weight: 650;
+}
+
+.feedback.error {
+    color: var(--error);
+    background: var(--error-background);
+}
+
+.final-score {
+    color: var(--muted-text);
+    font-size: 1.15rem;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 30px 0;
+}
+
+.results p {
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: #14171c;
+}
+
+.results strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.4rem;
+}
+
+@media (max-width: 560px) {
+    .progress-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .results {
+        grid-template-columns: 1fr;
+    }
+}
+
+.intro-text,
+.welcome-message,
+.attempt-note {
+    color: var(--muted-text);
+    line-height: 1.6;
+}
+
+.welcome-message {
+    margin-bottom: 28px;
+    font-size: 1.1rem;
+}
+
+.attempt-note {
+    margin: 18px 0 0;
+    font-size: 0.9rem;
+}
+
+.mistakes-section {
+    margin: 36px 0;
+}
+
+.mistakes-section h2 {
+    margin-bottom: 18px;
+}
+
+.mistakes-list {
+    display: grid;
+    gap: 14px;
+}
+
+.mistake-card {
+    padding: 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: #14171c;
+}
+
+.mistake-card h3 {
+    margin: 0 0 14px;
+}
+
+.mistake-card p {
+    margin: 8px 0;
+    color: var(--muted-text);
+}
+
+.mistake-card strong {
+    color: var(--text);
+}
+
+.perfect-score {
+    margin: 28px 0;
+    padding: 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: #14171c;
+}
