@@ -1,10 +1,8 @@
 # geoquiz
 Python Learning project
-
 Goal: Build an interactive geography game.
-
 ------------------------------------------------------------------
-Version v0.1 / 01 Aug 2026   -- <b> CURRENT VERSION </b>
+<h2> Version v0.1 / 01 Aug 2026   -- <b> CURRENT VERSION </b>
 - Asks user for name
 - Prompts user with question on random romanian county and waits for capital
 - Counts the score
