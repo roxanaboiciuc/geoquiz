@@ -2,12 +2,16 @@ import json
 import random
 import unicodedata
 from pathlib import Path
+import os
 
 from flask import Flask, redirect, render_template, request, session, url_for
 
 
 app = Flask(__name__)
-app.secret_key = "geoquiz-development-key"
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "geoquiz-development-key"
+)
 
 
 def normalize_text(text):
