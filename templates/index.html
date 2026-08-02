@@ -7,12 +7,17 @@
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
-    
+
     <title>GeoQuiz România</title>
 
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     >
 </head>
 
@@ -22,8 +27,8 @@
 
             {% if screen == "start" %}
 
-                <p class="eyebrow">GeoQuiz România
-                    <br><br> Creat de Roxana 🤓</p>
+                <p class="eyebrow">GeoQuiz România</p>
+                    
                 
                 <h1>Testează-ți cunoștințele despre România</h1>
 
@@ -51,7 +56,7 @@
                         Începe jocul
                     </button>
                 </form>
-
+  
             {% elif screen == "game" %}
 
                 <p class="eyebrow">GeoQuiz România</p>
@@ -161,5 +166,50 @@
 
         </section>
     </main>
+<footer>
+    <p class="footer-credit">
+        Creat de Roxana 🤓
+    </p>
+
+    <div class="contact-list-footer">
+        <a
+            href="mailto:boiciuc.roxana@gmail.com"
+            title="Trimite-mi un email"
+            aria-label="Email"
+        >
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+
+        <a
+            href="https://roxanablack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Blog"
+            aria-label="Blog"
+        >
+            <i class="fa-solid fa-camera"></i>
+        </a>
+
+        <a
+            href="https://www.linkedin.com/in/roxana-dumitrescu-a93125aa/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="LinkedIn"
+            aria-label="LinkedIn"
+        >
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+
+        <a
+            href="https://github.com/roxanaboiciuc"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub"
+            aria-label="GitHub"
+        >
+            <i class="fa-brands fa-github"></i>
+        </a>
+    </div>
+</footer>
 </body>
 </html>
