@@ -6,7 +6,8 @@ button,input { font:inherit; }
 .content { width:min(1120px,100%); flex:1; margin:0 auto; padding:36px 28px 52px; }
 .site-header { height:76px; flex:none; padding:0 clamp(20px,5vw,64px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--card-border); background:rgba(10,19,61,.28); }
 .brand-group,.header-actions { display:flex; align-items:center; gap:16px; }
-.brand { color:var(--text); text-decoration:none; font-weight:750; letter-spacing:-.04em; font-size:1.2rem; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:750; letter-spacing:-.04em; font-size:1.2rem; }
+.brand-logo { display:block; width:42px; height:38px; object-fit:contain; }
 .brand span { color:var(--muted-text); font-weight:500; }
 .icon-button,.language-button { display:grid; place-items:center; width:40px; height:40px; margin:0; padding:0; border:1px solid var(--card-border); border-radius:50%; color:var(--text); background:var(--panel); cursor:pointer; }
 .language-button { border-radius:12px; font-size:.78rem; font-weight:700; }
