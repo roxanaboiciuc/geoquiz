@@ -1,88 +1,43 @@
-<!DOCTYPE html>
-<html lang="ro">
+<!doctype html>
+<html lang="{{ session.get('language', 'ro') }}" data-theme="{{ session.get('theme', 'dark') }}">
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>GeoQuiz România</title>
-
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}GeoQuiz{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-
 <body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/quiz">Games</a>
-        <a href="/about">About</a>
+    <header class="site-header">
+        <div class="brand-group">
+            <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <a class="brand" href="{{ url_for('home') }}" aria-label="GeoQuiz home">Geo<span>Quiz</span></a>
+        </div>
+        <div class="header-actions">
+            <form action="{{ url_for('set_language') }}" method="post" class="language-form">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button class="language-button" type="submit" aria-label="Switch language">{{ 'RO' if session.get('language', 'ro') == 'en' else 'EN' }}</button>
+            </form>
+            <form action="{{ url_for('set_theme') }}" method="post"><input type="hidden" name="next" value="{{ request.path }}"><button class="icon-button" type="submit" id="theme-toggle" aria-label="Switch color theme"><i class="fa-solid {{ 'fa-moon' if session.get('theme', 'dark') == 'light' else 'fa-sun' }}"></i></button></form>
+        </div>
+    </header>
+    <nav class="side-menu" id="side-menu" aria-label="Main menu" aria-hidden="true">
+        <a href="{{ url_for('about') }}">{{ 'About me' if session.get('language', 'ro') == 'en' else 'Despre mine' }}</a>
+        <a href="{{ url_for('games') }}">{{ 'Games' if session.get('language', 'ro') == 'en' else 'Jocuri' }}</a>
+        <a href="{{ url_for('leaderboard') }}">{{ 'Leaderboard' if session.get('language', 'ro') == 'en' else 'Clasament' }}</a>
+        <a href="{{ url_for('contact') }}">{{ 'Contact' if session.get('language', 'ro') == 'en' else 'Contact' }}</a>
     </nav>
-
-
-
-<footer>
-    <p class="footer-credit">
-        Creat de Roxana 🤓
-    </p>
-
-    <div class="contact-list-footer">
-        <a
-            href="mailto:boiciuc.roxana@gmail.com"
-            title="Trimite-mi un email"
-            aria-label="Email"
-        >
-            <i class="fa-solid fa-envelope"></i>
-        </a>
-
-        <a
-            href="https://roxanablack.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Blog"
-            aria-label="Blog"
-        >
-            <i class="fa-solid fa-camera"></i>
-        </a>
-
-        <a
-            href="https://www.linkedin.com/in/roxana-dumitrescu-a93125aa/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="LinkedIn"
-            aria-label="LinkedIn"
-        >
-            <i class="fa-brands fa-linkedin"></i>
-        </a>
-
-        <a
-            href="https://github.com/roxanaboiciuc"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="GitHub"
-            aria-label="GitHub"
-        >
-            <i class="fa-brands fa-github"></i>
-        </a>
-        <a
-            href="https://roxanaboiciuc.github.io/resume/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Resume"
-            aria-label="Resume"
-        >
-            <i class="fa-solid fa-file"></i>
-        </a>
-    </div>
-</footer>
+    <main class="content">{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+        <p class="footer-credit">Creat de Roxana 🤓</p>
+        <div class="contact-list-footer">
+            <a href="mailto:boiciuc.roxana@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://roxanablack.com" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog"><i class="fa-solid fa-camera"></i></a>
+            <a href="https://www.linkedin.com/in/roxana-dumitrescu-a93125aa/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/roxanaboiciuc" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://roxanaboiciuc.github.io/resume/" target="_blank" rel="noopener noreferrer" title="Resume" aria-label="Resume"><i class="fa-solid fa-file"></i></a>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

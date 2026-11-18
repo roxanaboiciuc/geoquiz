@@ -1,1 +1,3 @@
-/*code */
+{% extends 'base.html' %}
+{% block title %}{{ 'Games' if session.get('language', 'ro') == 'en' else 'Jocuri' }} · GeoQuiz{% endblock %}
+{% block content %}<section class="welcome compact"><p class="eyebrow">GEOQUIZ</p><h1>{{ 'Games' if session.get('language', 'ro') == 'en' else 'Jocuri' }}</h1></section>{% include 'game_cards.html' %}{% endblock %}
