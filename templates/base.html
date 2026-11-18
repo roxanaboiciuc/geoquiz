@@ -11,7 +11,7 @@
     <header class="site-header">
         <div class="brand-group">
             <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-            <a class="brand" href="{{ url_for('home') }}" aria-label="GeoQuiz home">Geo<span>Quiz</span></a>
+            <a class="brand" href="{{ url_for('home') }}" aria-label="GeoQuiz home"><img src="{{ url_for('static', filename='images/geoquiz-logo.png') }}" alt="" class="brand-logo"><span>GeoQuiz</span></a>
         </div>
         <div class="header-actions">
             <form action="{{ url_for('set_language') }}" method="post" class="language-form">
