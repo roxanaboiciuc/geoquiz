@@ -2,9 +2,9 @@
 {% block title %}GeoQuiz{% endblock %}
 {% block content %}
 <section class="welcome">
-    <p class="eyebrow">GEOGRAPHY, ONE QUESTION AT A TIME</p>
+    <p class="eyebrow"></p>
     <h1>{{ 'Choose a game' if session.get('language', 'ro') == 'en' else 'Alege un joc' }}</h1>
-    <p>{{ 'Explore Romania and Europe with quick geography games.' if session.get('language', 'ro') == 'en' else 'Descoperă România și Europa prin jocuri de geografie.' }}</p>
+    <p>{{ 'Explore Romania and Europe with quick geography games.' if session.get('language', 'ro') == 'en' else 'Descoperă România  și Europa prin jocuri de geografie.' }}</p>
 </section>
 {% include 'game_cards.html' %}
 {% endblock %}

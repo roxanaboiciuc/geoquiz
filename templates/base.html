@@ -16,7 +16,7 @@
         <div class="header-actions">
             <form action="{{ url_for('set_language') }}" method="post" class="language-form">
                 <input type="hidden" name="next" value="{{ request.path }}">
-                <button class="language-button" type="submit" aria-label="Switch language">{{ 'RO' if session.get('language', 'ro') == 'en' else 'EN' }}</button>
+                <button class="language-button" type="submit" aria-label="Switch language">{{ '🇷🇴RO' if session.get('language', 'ro') == 'en' else '🇬🇧EN' }}</button>
             </form>
             <form action="{{ url_for('set_theme') }}" method="post"><input type="hidden" name="next" value="{{ request.path }}"><button class="icon-button" type="submit" id="theme-toggle" aria-label="Switch color theme"><i class="fa-solid {{ 'fa-moon' if session.get('theme', 'dark') == 'light' else 'fa-sun' }}"></i></button></form>
         </div>
