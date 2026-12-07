@@ -38,13 +38,14 @@
         {% if leaderboard %}
         <div class="leaderboard-table">
             <div class="leaderboard-row leaderboard-heading">
-                <span>{{ t.rank }}</span><span>{{ t.player }}</span><span>{{ t.points }}</span><span>{{ t.time_short }}</span>
+                <span>{{ t.rank }}</span><span>{{ t.player }}</span><span>{{ t.points }}</span><span>{{ t.percent }}</span><span>{{ t.time_short }}</span>
             </div>
             {% for entry in leaderboard %}
             <div class="leaderboard-row">
                 <span>{{ loop.index }}</span>
                 <span class="leaderboard-name">{{ entry.player_name }}</span>
                 <strong>{{ entry.score }}/{{ entry.total }}</strong>
+                <span>{{ ((entry.score * 100 / entry.total)|round|int) }}%</span>
                 <span>{{ entry.elapsed_seconds|duration }}</span>
             </div>
             {% endfor %}
