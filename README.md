@@ -7,7 +7,8 @@ A Python learning project: an interactive geography quiz about Romania.
 - Prompts for a player name and asks one randomly ordered question for each county.
 - Lets players pass on a question and reveal a hidden hint with the capital’s first letter and word count.
 - Tracks the round time and score.
-- Saves completed rounds to a SQLite leaderboard, ranked by points and then fastest time.
+- Saves completed rounds to a SQLite leaderboard, ranked by points and then fastest time; scores show both points and percentage.
+- Stores each completed run separately, so identical player names never overwrite or merge scores.
 - Shows the top ten scores on the leaderboard page and beside the finished game.
 - Supports Romanian and English, plus dark and light themes.
 - Includes a placeholder for a future end-of-game GIF.
