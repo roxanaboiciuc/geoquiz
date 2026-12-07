@@ -158,7 +158,7 @@ TRANSLATIONS = {
         "question": "Question",
         "of": "of",
         "score": "Score:",
-        "ask": "What is the county seat of",
+        "ask": "What is the county-seat municipality of",
         "answer": "Your answer:",
         "answer_placeholder": "Type the county seat",
         "submit": "Submit answer",
