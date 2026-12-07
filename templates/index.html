@@ -5,8 +5,9 @@
 <section class="quiz-card">
     <p class="eyebrow">{{ t.title }}</p>
     <h1>{{ t.start_title }}</h1>
-    <p class="intro-text">{{ t.intro }}</p>
+    <p class="intro-text">{{ intro }}</p>
     <form method="post" class="answer-form">
+        <input type="hidden" name="game_mode" value="{{ game_mode }}">
         <label for="player_name">{{ t.name }}</label>
         <input type="text" id="player_name" name="player_name" placeholder="{{ t.name_placeholder }}" autocomplete="name" maxlength="32" autofocus required>
         <button type="submit">{{ t.start }}</button>
@@ -22,10 +23,10 @@
         <span class="quiz-timer-label">{{ t.time }} <strong id="quiz-timer" data-started-at="{{ started_at }}">00:00</strong></span>
     </div>
     <div class="progress-bar"><div class="progress-fill" style="width: {{ ((question_number - 1) / total) * 100 }}%;"></div></div>
-    <h1>{{ t.ask }} <span class="county-name">{{ county }}</span>?</h1>
+    <h1>{{ prompt }} <span class="county-name">{{ question_clue }}</span>?</h1>
     <form method="post" class="answer-form">
         <label for="answer">{{ t.answer }}</label>
-        <input type="text" id="answer" name="answer" placeholder="{{ t.answer_placeholder }}" autocomplete="off" autofocus required>
+        <input type="text" id="answer" name="answer" placeholder="{{ answer_placeholder }}" autocomplete="off" autofocus required>
         <div class="answer-actions">
             <button type="submit" name="action" value="answer">{{ t.submit }}</button>
             <button type="submit" name="action" value="pass" formnovalidate class="pass-button">{{ t.pass }}</button>
@@ -63,7 +64,12 @@
         {% else %}
         <p class="perfect-score">{{ t.perfect }}</p>
         {% endif %}
+        <section class="feedback-after-game">
+            <h2>{{ t.feedback_after_game }}</h2>
+            {% include 'feedback_form.html' %}
+        </section>
         <form action="{{ url_for('restart') }}" method="post">
+            <input type="hidden" name="game_mode" value="{{ game_mode }}">
             <button type="submit">{{ t.again }}</button>
         </form>
     </section>
