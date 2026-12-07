@@ -44,7 +44,8 @@
         <p class="final-score">{{ t.final_score }} <strong>{{ score }}/{{ total }} ({{ ((score * 100 / total)|round|int) }}%)</strong></p>
         <p class="final-time">{{ t.time }} <strong>{{ elapsed_seconds|duration }}</strong></p>
         <div class="gif-placeholder has-gif">
-            <img class="finish-gif" src="{{ url_for('static', filename='images/quiz-finish.gif') }}?v=2" alt="GeoQuiz celebration" loading="eager">
+            <img class="finish-gif" src="https://gifdb.com/images/branded/high/well-done-you-did-it-0qmt6mv4azr50h9x.gif" alt="A cat stretches its arms beside the message Well done! You did it!" loading="eager">
+            <a class="gif-credit" href="https://gifdb.com/gif/well-done-you-did-it-0qmt6mv4azr50h9x.html" target="_blank" rel="noopener noreferrer">GIF via GIFDB</a>
         </div>
         {% if wrong_answers %}
         <section class="mistakes-section">
