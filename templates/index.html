@@ -41,7 +41,7 @@
     <section class="quiz-card finished-card">
         <p class="eyebrow">{{ t.finished }}</p>
         <h1>{{ t.congrats }} {{ player_name }}! 🎉</h1>
-        <p class="final-score">{{ t.final_score }} <strong>{{ score }}/{{ total }}</strong></p>
+        <p class="final-score">{{ t.final_score }} <strong>{{ score }}/{{ total }} ({{ ((score * 100 / total)|round|int) }}%)</strong></p>
         <p class="final-time">{{ t.time }} <strong>{{ elapsed_seconds|duration }}</strong></p>
         <div class="gif-placeholder has-gif">
             <img class="finish-gif" src="{{ url_for('static', filename='images/quiz-finish.gif') }}?v=2" alt="GeoQuiz celebration" loading="eager">
@@ -71,13 +71,14 @@
         {% if leaderboard %}
         <div class="leaderboard-table">
             <div class="leaderboard-row leaderboard-heading">
-                <span>{{ t.rank }}</span><span>{{ t.player }}</span><span>{{ t.points }}</span><span>{{ t.time_short }}</span>
+                <span>{{ t.rank }}</span><span>{{ t.player }}</span><span>{{ t.points }}</span><span>{{ t.percent }}</span><span>{{ t.time_short }}</span>
             </div>
             {% for entry in leaderboard %}
-            <div class="leaderboard-row{% if entry.player_name == player_name and entry.score == score and entry.elapsed_seconds == elapsed_seconds %} current-result{% endif %}">
+            <div class="leaderboard-row{% if entry.id == result_id %} current-result{% endif %}">
                 <span>{{ loop.index }}</span>
                 <span class="leaderboard-name">{{ entry.player_name }}</span>
                 <strong>{{ entry.score }}/{{ entry.total }}</strong>
+                <span>{{ ((entry.score * 100 / entry.total)|round|int) }}%</span>
                 <span>{{ entry.elapsed_seconds|duration }}</span>
             </div>
             {% endfor %}
