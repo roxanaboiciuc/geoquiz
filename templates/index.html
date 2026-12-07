@@ -1,20 +1,92 @@
 {% extends 'base.html' %}
 {% block title %}{{ t.title }}{% endblock %}
 {% block content %}
-<section class="quiz-card">
 {% if screen == 'start' %}
-    <p class="eyebrow">{{ t.title }}</p><h1>{{ t.start_title }}</h1><p class="intro-text">{{ t.intro }}</p>
-    <form method="post" class="answer-form"><label for="player_name">{{ t.name }}</label><input type="text" id="player_name" name="player_name" placeholder="{{ t.name_placeholder }}" autocomplete="name" autofocus required><button type="submit">{{ t.start }}</button></form>
+<section class="quiz-card">
+    <p class="eyebrow">{{ t.title }}</p>
+    <h1>{{ t.start_title }}</h1>
+    <p class="intro-text">{{ t.intro }}</p>
+    <form method="post" class="answer-form">
+        <label for="player_name">{{ t.name }}</label>
+        <input type="text" id="player_name" name="player_name" placeholder="{{ t.name_placeholder }}" autocomplete="name" maxlength="32" autofocus required>
+        <button type="submit">{{ t.start }}</button>
+    </form>
+</section>
 {% elif screen == 'game' %}
-    <p class="eyebrow">{{ t.title }}</p><p class="welcome-message">{{ t.hello }} {{ player_name }}! {{ t.begin }}</p>
-    <div class="progress-row"><span>{{ t.question }} {{ question_number }} {{ t.of }} {{ total }}</span><span>{{ t.score }} {{ score }}</span></div>
+<section class="quiz-card">
+    <p class="eyebrow">{{ t.title }}</p>
+    <p class="welcome-message">{{ t.hello }} {{ player_name }}! {{ t.begin }}</p>
+    <div class="progress-row">
+        <span>{{ t.question }} {{ question_number }} {{ t.of }} {{ total }}</span>
+        <span>{{ t.score }} {{ score }}</span>
+        <span class="quiz-timer-label">{{ t.time }} <strong id="quiz-timer" data-started-at="{{ started_at }}">00:00</strong></span>
+    </div>
     <div class="progress-bar"><div class="progress-fill" style="width: {{ ((question_number - 1) / total) * 100 }}%;"></div></div>
     <h1>{{ t.ask }} <span class="county-name">{{ county }}</span>?</h1>
-    <form method="post" class="answer-form"><label for="answer">{{ t.answer }}</label><input type="text" id="answer" name="answer" placeholder="{{ t.answer_placeholder }}" autocomplete="off" autofocus required><button type="submit">{{ t.submit }}</button></form><p class="attempt-note">{{ t.attempt }}</p>
-{% elif screen == 'finished' %}
-    <p class="eyebrow">{{ t.finished }}</p><h1>{{ t.congrats }} {{ player_name }}! 🎉</h1><p class="final-score">{{ t.final_score }} <strong>{{ score }}/{{ total }}</strong></p>
-    {% if wrong_answers %}<section class="mistakes-section"><h2>{{ t.review }}</h2><div class="mistakes-list">{% for mistake in wrong_answers %}<article class="mistake-card"><h3>{{ mistake.county }}</h3><p>{{ t.your_answer }} <strong>{{ mistake.user_answer }}</strong></p><p>{{ t.correct }} <strong>{{ mistake.correct_answer }}</strong></p></article>{% endfor %}</div></section>{% else %}<p class="perfect-score">{{ t.perfect }}</p>{% endif %}
-    <form action="{{ url_for('restart') }}" method="post"><button type="submit">{{ t.again }}</button></form>
-{% endif %}
+    <form method="post" class="answer-form">
+        <label for="answer">{{ t.answer }}</label>
+        <input type="text" id="answer" name="answer" placeholder="{{ t.answer_placeholder }}" autocomplete="off" autofocus required>
+        <div class="answer-actions">
+            <button type="submit" name="action" value="answer">{{ t.submit }}</button>
+            <button type="submit" name="action" value="pass" formnovalidate class="pass-button">{{ t.pass }}</button>
+        </div>
+    </form>
+    <details class="hint-box">
+        <summary>{{ t.hint }}</summary>
+        <p>{{ hint }}</p>
+    </details>
 </section>
+{% elif screen == 'finished' %}
+<div class="finish-layout">
+    <section class="quiz-card finished-card">
+        <p class="eyebrow">{{ t.finished }}</p>
+        <h1>{{ t.congrats }} {{ player_name }}! 🎉</h1>
+        <p class="final-score">{{ t.final_score }} <strong>{{ score }}/{{ total }}</strong></p>
+        <p class="final-time">{{ t.time }} <strong>{{ elapsed_seconds|duration }}</strong></p>
+        <div class="gif-placeholder" role="img" aria-label="{{ t.gif_placeholder }}">
+            <span aria-hidden="true">GIF</span>
+            <p>{{ t.gif_placeholder }}</p>
+        </div>
+        {% if wrong_answers %}
+        <section class="mistakes-section">
+            <h2>{{ t.review }}</h2>
+            <div class="mistakes-list">
+                {% for mistake in wrong_answers %}
+                <article class="mistake-card">
+                    <h3>{{ mistake.county }}</h3>
+                    <p>{{ t.your_answer }} <strong>{% if mistake.passed %}{{ t.passed }}{% elif mistake.user_answer %}{{ mistake.user_answer }}{% else %}—{% endif %}</strong></p>
+                    <p>{{ t.correct }} <strong>{{ mistake.correct_answer }}</strong></p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% else %}
+        <p class="perfect-score">{{ t.perfect }}</p>
+        {% endif %}
+        <form action="{{ url_for('restart') }}" method="post">
+            <button type="submit">{{ t.again }}</button>
+        </form>
+    </section>
+    <aside class="sticky-leaderboard leaderboard-panel">
+        <h2>{{ t.leaderboard }}</h2>
+        {% if leaderboard %}
+        <div class="leaderboard-table">
+            <div class="leaderboard-row leaderboard-heading">
+                <span>{{ t.rank }}</span><span>{{ t.player }}</span><span>{{ t.points }}</span><span>{{ t.time_short }}</span>
+            </div>
+            {% for entry in leaderboard %}
+            <div class="leaderboard-row{% if entry.player_name == player_name and entry.score == score and entry.elapsed_seconds == elapsed_seconds %} current-result{% endif %}">
+                <span>{{ loop.index }}</span>
+                <span class="leaderboard-name">{{ entry.player_name }}</span>
+                <strong>{{ entry.score }}/{{ entry.total }}</strong>
+                <span>{{ entry.elapsed_seconds|duration }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="leaderboard-empty">{{ t.leaderboard_empty }}</p>
+        {% endif %}
+    </aside>
+</div>
+{% endif %}
 {% endblock %}
