@@ -312,9 +312,13 @@ def contact():
 def quiz():
     # The mode in a game session cannot be changed by later form submissions.
     if "player_name" not in session:
-        game_mode = request.values.get("mode", "county_to_capital")
+        game_mode = request.values.get(
+            "mode",
+            session.get("pending_game_mode", "county_to_capital"),
+        )
         if game_mode not in GAME_MODES:
             game_mode = "county_to_capital"
+        session["pending_game_mode"] = game_mode
 
         if request.method == "POST":
             game_mode = request.form.get("game_mode", game_mode)
@@ -327,6 +331,7 @@ def quiz():
                 random.shuffle(county_order)
 
                 session["player_name"] = player_name
+                session.pop("pending_game_mode", None)
                 session["game_mode"] = game_mode
                 session["county_order"] = county_order
                 session["current_question"] = 0
