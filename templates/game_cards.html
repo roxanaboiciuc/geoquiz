@@ -1,5 +1,29 @@
-<section class="game-grid" aria-label="Games">
-    <a class="game-card" href="{{ url_for('quiz') }}"><span class="game-icon"><i class="fa-solid fa-location-dot"></i></span><h2>RO Quiz</h2><p>{{ 'Counties and their county seats' if session.get('language', 'ro') == 'en' else 'Județe și reședințele lor' }}</p><span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span></a>
-    <article class="game-card coming-soon"><span class="game-icon"><i class="fa-solid fa-earth-europe"></i></span><h2>Europe Quiz</h2><p>{{ 'Countries and capitals' if session.get('language', 'ro') == 'en' else 'Țări și capitale' }}</p><span class="coming-label">{{ 'Coming soon' if session.get('language', 'ro') == 'en' else 'În curând' }}</span></article>
-    <article class="game-card coming-soon"><span class="game-icon"><i class="fa-regular fa-map"></i></span><h2>RO Map</h2><p>{{ 'Practice the silent map' if session.get('language', 'ro') == 'en' else 'Exersează harta mută' }}</p><span class="coming-label">{{ 'Coming soon' if session.get('language', 'ro') == 'en' else 'În curând' }}</span></article>
+<section class="game-grid active-games-grid" aria-label="Available games">
+    <a class="game-card" href="{{ url_for('quiz', mode='county_to_capital') }}">
+        <span class="game-icon"><i class="fa-solid fa-location-dot"></i></span>
+        <h2>{{ t.game_county_to_capital }}</h2>
+        <p>{{ 'Guess the county-seat municipality' if session.get('language', 'ro') == 'en' else 'Ghicește reședința județului' }}</p>
+        <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="game-card" href="{{ url_for('quiz', mode='capital_to_county') }}">
+        <span class="game-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+        <h2>{{ t.game_capital_to_county }}</h2>
+        <p>{{ 'Guess the county from its county-seat municipality' if session.get('language', 'ro') == 'en' else 'Ghicește județul după reședință' }}</p>
+        <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+</section>
+<section class="more-games-section">
+    <h2>{{ t.more_games }}</h2>
+    <div class="game-grid more-games-grid" aria-label="{{ t.more_games }}">
+        <article class="game-card coming-soon">
+            <span class="game-icon"><i class="fa-solid fa-flag"></i></span>
+            <h2>{{ t.guess_flag }}</h2>
+            <span class="coming-label">{{ t.coming_soon }}</span>
+        </article>
+        <article class="game-card coming-soon">
+            <span class="game-icon"><i class="fa-regular fa-map"></i></span>
+            <h2>{{ t.europe_map }}</h2>
+            <span class="coming-label">{{ t.coming_soon }}</span>
+        </article>
+    </div>
 </section>
