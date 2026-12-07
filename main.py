@@ -72,7 +72,7 @@ def load_leaderboard(limit=10):
     return [dict(row) for row in rows]
 
 
-@ app.template_filter("duration")
+@app.template_filter("duration")
 def format_duration(seconds):
     seconds = max(0, int(seconds))
     minutes, remaining_seconds = divmod(seconds, 60)
