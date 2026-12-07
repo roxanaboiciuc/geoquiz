@@ -5,6 +5,7 @@ import sqlite3
 import time
 import unicodedata
 from pathlib import Path
+from contextlib import closing
 
 from flask import Flask, redirect, render_template, request, session, url_for
 
@@ -31,7 +32,7 @@ def get_db_connection():
 
 
 def initialize_leaderboard():
-    with get_db_connection() as connection:
+    with closing(get_db_connection()) as connection, connection:
         connection.execute(
             """
             CREATE TABLE IF NOT EXISTS leaderboard (
@@ -47,7 +48,7 @@ def initialize_leaderboard():
 
 
 def save_score(player_name, score, total, elapsed_seconds):
-    with get_db_connection() as connection:
+    with closing(get_db_connection()) as connection, connection:
         connection.execute(
             """
             INSERT INTO leaderboard (player_name, score, total, elapsed_seconds)
@@ -58,7 +59,7 @@ def save_score(player_name, score, total, elapsed_seconds):
 
 
 def load_leaderboard(limit=10):
-    with get_db_connection() as connection:
+    with closing(get_db_connection()) as connection, connection:
         rows = connection.execute(
             """
             SELECT player_name, score, total, elapsed_seconds, completed_at
