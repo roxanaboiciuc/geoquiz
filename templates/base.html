@@ -29,7 +29,7 @@
     </nav>
     <main class="content">{% block content %}{% endblock %}</main>
     <footer class="site-footer">
-        <p class="footer-credit">Creat de Roxana 🤓</p>
+        <p class="footer-credit">{{ 'Created by Roxana & enhanced by AI 🤓 ' if session.get('language', 'ro') == 'en' else 'Creat de Roxana & îmbunǎtǎțit de AI 🤓 ' }} </p>
         <div class="contact-list-footer">
             <a href="mailto:boiciuc.roxana@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
             <a href="https://roxanablack.com" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog"><i class="fa-solid fa-camera"></i></a>
