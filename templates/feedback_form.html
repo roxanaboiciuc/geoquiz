@@ -1,6 +1,6 @@
 <form class="feedback-form" data-subject="{{ t.feedback_subject }}" data-opened-message="{{ t.feedback_opened }}">
     <label for="feedback-message">{{ t.feedback_prompt }}</label>
-    <textarea id="feedback-message" name="message" rows="4" maxlength="2000" placeholder="{{ t.feedback_placeholder }}" required></textarea>
+    <textarea id="feedback-message" name="message" rows="4" maxlength="1000" placeholder="{{ t.feedback_placeholder }}" required></textarea>
     <button type="submit">{{ t.feedback_send }}</button>
     <p class="feedback-notice">{{ t.feedback_notice }}</p>
     <p class="feedback-status" aria-live="polite"></p>
