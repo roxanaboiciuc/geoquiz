@@ -328,7 +328,7 @@ def quiz():
     capital = current_county["capital"]
     hint = (
         f"{TRANSLATIONS.get(session.get('language', 'ro'), TRANSLATIONS['ro'])['hint_starts']} "
-        f“{capital[0]}” · {len(capital.split())} "
+        f"“{capital[0]}” · {len(capital.split())} "
         f"{TRANSLATIONS.get(session.get('language', 'ro'), TRANSLATIONS['ro'])['hint_words']}"
     )
 
