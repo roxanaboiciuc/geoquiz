@@ -44,7 +44,7 @@
         <p class="final-score">{{ t.final_score }} <strong>{{ score }}/{{ total }}</strong></p>
         <p class="final-time">{{ t.time }} <strong>{{ elapsed_seconds|duration }}</strong></p>
         <div class="gif-placeholder has-gif">
-            <img class="finish-gif" src="{{ url_for('static', filename='images/quiz-finish.gif') }}" alt="GeoQuiz celebration" loading="eager">
+            <img class="finish-gif" src="{{ url_for('static', filename='images/quiz-finish.gif') }}?v=2" alt="GeoQuiz celebration" loading="eager">
         </div>
         {% if wrong_answers %}
         <section class="mistakes-section">
