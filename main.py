@@ -49,20 +49,21 @@ def initialize_leaderboard():
 
 def save_score(player_name, score, total, elapsed_seconds):
     with closing(get_db_connection()) as connection, connection:
-        connection.execute(
+        cursor = connection.execute(
             """
             INSERT INTO leaderboard (player_name, score, total, elapsed_seconds)
             VALUES (?, ?, ?, ?)
             """,
             (player_name, score, total, elapsed_seconds),
         )
+        return cursor.lastrowid
 
 
 def load_leaderboard(limit=10):
     with closing(get_db_connection()) as connection, connection:
         rows = connection.execute(
             """
-            SELECT player_name, score, total, elapsed_seconds, completed_at
+            SELECT id, player_name, score, total, elapsed_seconds, completed_at
             FROM leaderboard
             ORDER BY score DESC, elapsed_seconds ASC, completed_at ASC, id ASC
             LIMIT ?
@@ -141,6 +142,7 @@ TRANSLATIONS = {
         "player": "Jucător",
         "points": "Puncte",
         "time_short": "Timp",
+        "percent": "%",
         "leaderboard_empty": "Nu există scoruri încă. Joacă o rundă ca să apari în clasament.",
         "gif_placeholder": "Loc rezervat pentru GIF-ul de final",
     },
@@ -179,6 +181,7 @@ TRANSLATIONS = {
         "player": "Player",
         "points": "Points",
         "time_short": "Time",
+        "percent": "%",
         "leaderboard_empty": "No scores yet. Complete a round to get on the leaderboard.",
         "gif_placeholder": "Your end-of-game GIF will go here",
     },
@@ -282,7 +285,7 @@ def quiz():
         )
 
         if not session.get("result_saved"):
-            save_score(
+            session["result_id"] = save_score(
                 player_name,
                 session["score"],
                 len(county_order),
@@ -297,6 +300,7 @@ def quiz():
             score=session["score"],
             total=len(county_order),
             elapsed_seconds=elapsed_seconds,
+            result_id=session.get("result_id"),
             wrong_answers=session["wrong_answers"],
             leaderboard=load_leaderboard(),
         )
