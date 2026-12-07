@@ -25,3 +25,18 @@ if (quizTimer) {
     updateQuizTimer();
     window.setInterval(updateQuizTimer, 1000);
 }
+
+document.querySelectorAll('.feedback-form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const message = form.querySelector('textarea[name="message"]')?.value.trim();
+        if (!message) return;
+
+        const subject = encodeURIComponent(form.dataset.subject || 'About the Geo Quiz');
+        const body = encodeURIComponent(message);
+        const status = form.querySelector('.feedback-status');
+        if (status) status.textContent = form.dataset.openedMessage || '';
+
+        window.location.href = `mailto:boiciuc.roxana@gmail.com?subject=${subject}&body=${body}`;
+    });
+});
