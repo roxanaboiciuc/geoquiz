@@ -1,4 +1,4 @@
-:root { --background:#0a133d; --panel:#171d30; --card-background:#1f2227; --card-border:#30384c; --text:#f4f5f7; --muted-text:#a9afb9; --accent:#d9e2f2; --accent-dark:#1c2430; --error:#ffb4b4; --error-background:#3a2024; }
+:root { --background:#0a133d; --panel:rgba(20,29,59,.62); --card-background:rgba(255,255,255,.045); --card-border:rgba(205,220,255,.18); --text:#f4f5f7; --muted-text:#a9afb9; --accent:#d9e2f2; --accent-dark:#1c2430; --error:#ffb4b4; --error-background:#3a2024; }
 html[data-theme="light"] { --background:#eef1f7; --panel:#fff; --card-background:#fff; --card-border:#d5dbe7; --text:#202638; --muted-text:#687084; --accent:#26395f; --accent-dark:#fff; --error:#842e35; --error-background:#fae5e7; }
 * { box-sizing:border-box; }
 body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--text); background:radial-gradient(circle at top,rgba(60,83,135,.22),transparent 38%),var(--background); transition:background 180ms ease,color 180ms ease; }
@@ -9,8 +9,9 @@ button,input { font:inherit; }
 .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:750; letter-spacing:-.04em; font-size:1.2rem; }
 .brand-logo { display:block; width:42px; height:38px; object-fit:contain; }
 .brand span { color:var(--muted-text); font-weight:500; }
-.icon-button,.language-button { display:grid; place-items:center; width:40px; height:40px; margin:0; padding:0; border:1px solid var(--card-border); border-radius:50%; color:var(--text);  cursor:pointer; }
-.language-button { border: radius 10px; justify-content: center; font-size:.78rem; font-weight:700; }
+.icon-button,.language-button { display:grid; place-items:center; width:40px; height:40px; margin:0; padding:0; border:1px solid var(--card-border); border-radius:50%; color:var(--text); background:transparent; appearance:none; cursor:pointer; }
+.header-actions form { display:grid; place-items:center; }
+.language-button { width:58px; border-radius:10px; justify-content:center; font-size:.78rem; font-weight:700; }
 .side-menu { position:fixed; z-index:5; top:76px; left:0; width:min(280px,85vw); height:calc(100vh - 76px); padding:28px 20px; display:flex; flex-direction:column; gap:8px; background:var(--panel); border-right:1px solid var(--card-border); box-shadow:12px 18px 35px rgba(0,0,0,.2); transform:translateX(-105%); transition:transform 180ms ease; }
 .side-menu.open { transform:translateX(0); }
 .side-menu a { padding:13px 14px; border-radius:10px; color:var(--text); text-decoration:none; font-size:.95rem; }
@@ -21,7 +22,7 @@ button,input { font:inherit; }
 .welcome.compact { margin:14px 0 28px; }
 .eyebrow { margin:0 0 12px; color:var(--muted-text); font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
 .game-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-.game-card { min-height:220px; padding:22px; display:flex; flex-direction:column; align-items:flex-start; border:1px solid var(--card-border); border-radius:18px; color:var(--text); text-decoration:none; background:var(--card-background); box-shadow:0 12px 30px rgba(0,0,0,.12); transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease,background 180ms ease; }
+.game-card { min-height:220px; padding:22px; display:flex; flex-direction:column; align-items:flex-start; border:1px solid var(--card-border); border-radius:18px; color:var(--text); text-decoration:none; background:var(--card-background); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 12px 30px rgba(0,0,0,.12); transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease,background 180ms ease; }
 a.game-card:hover { transform:translateY(-4px); border-color:rgba(190,207,241,.55); box-shadow:0 16px 36px rgba(0,0,0,.23),inset 0 0 30px rgba(190,207,241,.07); }
 .game-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; color:var(--accent); background:rgba(130,150,190,.12); }
 .game-card h2 { margin:20px 0 5px; font-size:1.12rem; }
@@ -29,7 +30,7 @@ a.game-card:hover { transform:translateY(-4px); border-color:rgba(190,207,241,.5
 .card-link,.coming-label { margin-top:auto; padding-top:22px; font-size:.82rem; font-weight:650; color:var(--accent); }
 .coming-soon { background:color-mix(in srgb,var(--card-background) 88%,var(--background)); }
 .coming-soon .coming-label { color:var(--muted-text); }
-.info-card { max-width:680px; margin:56px auto; padding:clamp(24px,5vw,42px); border:1px solid var(--card-border); border-radius:20px; background:var(--panel); }
+.info-card { max-width:680px; margin:56px auto; padding:clamp(24px,5vw,42px); border:1px solid var(--card-border); border-radius:20px; background:var(--panel); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 18px 48px rgba(0,0,0,.16); }
 .quiz-card { width:min(100%,680px); margin:20px auto; padding:clamp(26px,5vw,48px); border:1px solid var(--card-border); border-radius:22px; background:var(--panel); box-shadow:0 24px 70px rgba(0,0,0,.25); }
 h1 { margin:28px 0; font-size:clamp(1.6rem,4vw,2.45rem); line-height:1.16; }
 .county-name { display:block; margin-top:10px; color:var(--accent); }
