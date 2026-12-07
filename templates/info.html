@@ -17,7 +17,7 @@
                 <p>Then I used ChatGPT to create the app with the Flask library in Python and deploy the quiz on Render for production.</p>
                 <p>I wrote the visual parts in CSS too, while ChatGPT helped with some of the effects, language switching, and dark and light modes.</p>
                 <p>I have many ideas still pending for this project, and any feedback is welcomed! The fun has only started! </p>
-                <p>You can contact me at the following email: <a href="mailto:boiciuc.roxana@gmail.com">boiciuc.roxana@gmail.com</a></p>
+                <p><a href="{{ url_for('contact') }}">{{ t.contact_link }}</a></p>
             </div>
         {% else %}
             <div class="about-copy">
@@ -31,10 +31,14 @@
                 <p>Apoi, am folosit ChatGPT pentru a dezvolta aplicația cu ajutorul bibliotecii Flask (în Python) și am publicat quiz-ul pe platforma Render.</p>
                 <p>De partea vizuală (CSS) m-am ocupat tot eu, însă ChatGPT m-a ajutat cu diverse efecte grafice, cu gestionarea limbii și cu implementarea modurilor „întunecat” (dark) și „luminos” (light).</p>
                 <p>Mai am multe idei de implementat pentru acest proiect, așa că orice feedback este binevenit! Distractia abia a inceput!</p>
-                <p>Mă puteți contacta la următoarea adresă de e-mail: <a href="mailto:boiciuc.roxana@gmail.com">boiciuc.roxana@gmail.com</a></p>
+                <p><a href="{{ url_for('contact') }}">{{ t.contact_link }}</a></p>
             </div>
         {% endif %}
     {% elif heading in ['Leaderboard', 'Clasament'] %}
+        <nav class="leaderboard-tabs" aria-label="{{ t.leaderboard }}">
+            <a class="{{ 'active' if game_mode == 'county_to_capital' else '' }}" href="{{ url_for('leaderboard', mode='county_to_capital') }}">{{ t.game_county_to_capital }}</a>
+            <a class="{{ 'active' if game_mode == 'capital_to_county' else '' }}" href="{{ url_for('leaderboard', mode='capital_to_county') }}">{{ t.game_capital_to_county }}</a>
+        </nav>
         {% if leaderboard %}
         <div class="leaderboard-table">
             <div class="leaderboard-row leaderboard-heading">
@@ -53,6 +57,10 @@
         {% else %}
         <p class="leaderboard-empty">{{ t.leaderboard_empty }}</p>
         {% endif %}
+    {% elif heading == 'Contact' %}
+        <p>{{ t.contact_intro }}</p>
+        {% include 'feedback_form.html' %}
+        <p class="contact-fallback">{{ 'Or email me directly at' if session.get('language', 'ro') == 'en' else 'Sau scrie-mi direct la' }} <a href="mailto:boiciuc.roxana@gmail.com">boiciuc.roxana@gmail.com</a></p>
     {% else %}
         <p>{{ message }}</p>
     {% endif %}
