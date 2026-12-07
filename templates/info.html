@@ -34,6 +34,24 @@
                 <p>Mă puteți contacta la următoarea adresă de e-mail: <a href="mailto:boiciuc.roxana@gmail.com">boiciuc.roxana@gmail.com</a></p>
             </div>
         {% endif %}
+    {% elif heading in ['Leaderboard', 'Clasament'] %}
+        {% if leaderboard %}
+        <div class="leaderboard-table">
+            <div class="leaderboard-row leaderboard-heading">
+                <span>{{ t.rank }}</span><span>{{ t.player }}</span><span>{{ t.points }}</span><span>{{ t.time_short }}</span>
+            </div>
+            {% for entry in leaderboard %}
+            <div class="leaderboard-row">
+                <span>{{ loop.index }}</span>
+                <span class="leaderboard-name">{{ entry.player_name }}</span>
+                <strong>{{ entry.score }}/{{ entry.total }}</strong>
+                <span>{{ entry.elapsed_seconds|duration }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="leaderboard-empty">{{ t.leaderboard_empty }}</p>
+        {% endif %}
     {% else %}
         <p>{{ message }}</p>
     {% endif %}
