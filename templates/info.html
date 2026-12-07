@@ -1,3 +1,41 @@
 {% extends 'base.html' %}
 {% block title %}{{ heading }} · GeoQuiz{% endblock %}
-{% block content %}<section class="info-card"><p class="eyebrow">GEOQUIZ</p><h1>{{ heading }}</h1><p>{{ message }}</p></section>{% endblock %}
+{% block content %}
+<section class="info-card{% if heading in ['About me', 'Despre mine'] %} about-card{% endif %}">
+    <p class="eyebrow">GEOQUIZ</p>
+    <h1>{{ heading }}</h1>
+    {% if heading in ['About me', 'Despre mine'] %}
+        {% if session.get('language', 'ro') == 'en' %}
+            <div class="about-copy">
+                <p>Hi there! I am Roxana and I am a Parseltongue. Ha! A little joke there lol.</p>
+                <p>I like learning different tools and playing with programming languages, so welcome to this little project.</p>
+                <p>You may know that I joined a Harvard Python course. In that course, we learned to create mini-projects based on user input, so I thought I would create a quiz to challenge myself a little.</p>
+                <p>This is how the code looked at the beginning: just a few counties and their cities for testing. Then I replaced the five counties with a JSON file containing Romania’s counties, which I put together in Excel to get that nice format with all the tabs and crazy [{]} brackets a JSON file needs.</p>
+                <figure class="about-screenshot">
+                    <img src="{{ url_for('static', filename='images/about-code-screenshot.jpg') }}" alt="Screenshot of the first GeoQuiz code, with five Romanian counties and a county lookup quiz." loading="lazy">
+                </figure>
+                <p>Then I used ChatGPT to create the app with the Flask library in Python and deploy the quiz on Render for production.</p>
+                <p>I wrote the visual parts in CSS too, while ChatGPT helped with some of the effects, language switching, and dark and light modes.</p>
+                <p>I have many ideas still pending for this project, and any feedback is welcome.</p>
+                <p>You can contact me at the following email: <a href="mailto:boiciuc.roxana@gmail.com">boiciuc.roxana@gmail.com</a></p>
+            </div>
+        {% else %}
+            <div class="about-copy">
+                <p>Salut! Sunt Roxana și vorbesc limba șerpilor (Parseltongue). Ha! O mică glumă, haha!</p>
+                <p>Îmi place să învăț diverse instrumente și să experimentez cu limbaje de programare, așa că bun venit în acest mic proiect.</p>
+                <p>Poate știți că m-am înscris la un curs de Python de la Harvard; în cadrul acestuia, am învățat să creăm mini-proiecte bazate pe date introduse de utilizator, așa că m-am gândit să creez un fel de quiz, ca o mică provocare pentru mine.</p>
+                <p>Iată cum arăta codul la început: conținea doar câteva județe și orașele aferente, pentru testare. Ulterior, cele cinci județe au fost înlocuite cu un fișier JSON care cuprinde toate județele României – fișier pe care l-am creat în Excel pentru a obține formatul corect, cu toate acele paranteze și acolade specifice (<code>[{]}</code>) necesare într-un fișier JSON.</p>
+                <figure class="about-screenshot">
+                    <img src="{{ url_for('static', filename='images/about-code-screenshot.jpg') }}" alt="Captură de ecran cu prima versiune a codului GeoQuiz, cu cinci județe din România și un quiz de căutare a județului." loading="lazy">
+                </figure>
+                <p>Apoi, am folosit ChatGPT pentru a dezvolta aplicația cu ajutorul bibliotecii Flask (în Python) și am publicat quiz-ul pe platforma Render.</p>
+                <p>De partea vizuală (CSS) m-am ocupat tot eu, însă ChatGPT m-a ajutat cu diverse efecte grafice, cu gestionarea limbii și cu implementarea modurilor „întunecat” (dark) și „luminos” (light).</p>
+                <p>Mai am multe idei de implementat pentru acest proiect, așa că orice feedback este binevenit!</p>
+                <p>Mă puteți contacta la următoarea adresă de e-mail: <a href="mailto:boiciuc.roxana@gmail.com">boiciuc.roxana@gmail.com</a></p>
+            </div>
+        {% endif %}
+    {% else %}
+        <p>{{ message }}</p>
+    {% endif %}
+</section>
+{% endblock %}
