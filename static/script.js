@@ -12,3 +12,16 @@ document.addEventListener('click', (event) => {
         sideMenu.setAttribute('aria-hidden', 'true');
     }
 });
+
+const quizTimer = document.getElementById('quiz-timer');
+if (quizTimer) {
+    const startedAt = Number(quizTimer.dataset.startedAt);
+    const updateQuizTimer = () => {
+        const elapsed = Math.max(0, Math.floor(Date.now() / 1000 - startedAt));
+        const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0');
+        const seconds = String(elapsed % 60).padStart(2, '0');
+        quizTimer.textContent = `${minutes}:${seconds}`;
+    };
+    updateQuizTimer();
+    window.setInterval(updateQuizTimer, 1000);
+}
