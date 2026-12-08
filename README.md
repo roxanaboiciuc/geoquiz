@@ -12,7 +12,6 @@ A Python learning project: an interactive geography quiz about Romania.
 - Shows each mode’s top ten scores on the leaderboard page and beside the finished game.
 - Supports Romanian and English, plus dark and light themes.
 - Provides a feedback form on the Contact page and after each game; it opens a prefilled email draft without collecting or storing an email address.
-- Lists a feedback form on the Contact page and after each game; it opens a prefilled email draft without collecting or storing an email address.
 
 ## Run locally
 
