@@ -495,7 +495,7 @@ def quiz():
         screen="game",
         player_name=player_name,
         game_mode=game_mode,
-        county=current_county["county"],
+        county=question_label,
         prompt=prompt,
         question_clue=question_clue,
         answer_placeholder=answer_placeholder,
