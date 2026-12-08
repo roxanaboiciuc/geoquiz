@@ -4,7 +4,7 @@ A Python learning project: an interactive geography quiz about Romania.
 
 ## Features
 
-- Offers county-seat municipality questions, reverse county questions, and a Europe capitals quiz with two answer choices per question.
+- Offers two Romanian county quizzes and two Europe quizzes: country-to-capital and capital-to-country, each with 15 randomly selected questions and two answer choices per question.
 - Lets players pass in all games; county quizzes also have a hidden first-letter and word-count hint.
 - Tracks the round time and score.
 - Saves completed rounds by game mode to a SQLite leaderboard, ranked by points and then fastest time; scores show both points and percentage.
