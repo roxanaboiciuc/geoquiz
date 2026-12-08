@@ -25,18 +25,21 @@
     <div class="progress-bar"><div class="progress-fill" style="width: {{ ((question_number - 1) / total) * 100 }}%;"></div></div>
     <h1>{{ prompt }} <span class="county-name">{{ question_clue }}</span>?</h1>
     <form method="post" class="answer-form">
-        <label for="answer">{{ t.answer }}</label>
         {% if game_mode == 'europe_capital' %}
-        <p class="choice-instruction">{{ t.choose_option }}</p>
-        <div class="choice-options">
-            {% for option in choices %}
-            <label class="choice-option">
-                <input type="radio" name="answer" value="{{ option }}" required>
-                <span>{{ option }}</span>
-            </label>
-            {% endfor %}
-        </div>
+        <fieldset class="choice-fieldset">
+            <legend>{{ t.answer }}</legend>
+            <p class="choice-instruction">{{ t.choose_option }}</p>
+            <div class="choice-options">
+                {% for option in choices %}
+                <label class="choice-option">
+                    <input type="radio" name="answer" value="{{ option }}" required>
+                    <span>{{ option }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
         {% else %}
+        <label for="answer">{{ t.answer }}</label>
         <input type="text" id="answer" name="answer" placeholder="{{ answer_placeholder }}" autocomplete="off" autofocus required>
         {% endif %}
         <div class="answer-actions">
