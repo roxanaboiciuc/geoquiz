@@ -39,6 +39,7 @@
             <a class="{{ 'active' if game_mode == 'county_to_capital' else '' }}" href="{{ url_for('leaderboard', mode='county_to_capital') }}">{{ t.game_county_to_capital }}</a>
             <a class="{{ 'active' if game_mode == 'capital_to_county' else '' }}" href="{{ url_for('leaderboard', mode='capital_to_county') }}">{{ t.game_capital_to_county }}</a>
             <a class="{{ 'active' if game_mode == 'europe_capital' else '' }}" href="{{ url_for('leaderboard', mode='europe_capital') }}">{{ t.game_europe_capital }}</a>
+            <a class="{{ 'active' if game_mode == 'europe_country' else '' }}" href="{{ url_for('leaderboard', mode='europe_country') }}">{{ t.game_europe_country }}</a>
         </nav>
         {% if leaderboard %}
         <div class="leaderboard-table">
