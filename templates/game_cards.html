@@ -11,19 +11,10 @@
         <p>{{ 'Guess the county from its county-seat municipality' if session.get('language', 'ro') == 'en' else 'Ghicește județul după reședință' }}</p>
         <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
     </a>
-</section>
-<section class="more-games-section">
-    <h2>{{ t.more_games }}</h2>
-    <div class="game-grid more-games-grid" aria-label="{{ t.more_games }}">
-        <article class="game-card coming-soon">
-            <span class="game-icon"><i class="fa-solid fa-flag"></i></span>
-            <h2>{{ t.guess_flag }}</h2>
-            <span class="coming-label">{{ t.coming_soon }}</span>
-        </article>
-        <article class="game-card coming-soon">
-            <span class="game-icon"><i class="fa-regular fa-map"></i></span>
-            <h2>{{ t.europe_map }}</h2>
-            <span class="coming-label">{{ t.coming_soon }}</span>
-        </article>
-    </div>
+    <a class="game-card" href="{{ url_for('quiz', mode='europe_capital') }}">
+        <span class="game-icon"><i class="fa-solid fa-earth-europe"></i></span>
+        <h2>{{ t.game_europe_capital }}</h2>
+        <p>{{ t.europe_quiz_description }}</p>
+        <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
 </section>
