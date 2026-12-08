@@ -4,15 +4,15 @@ A Python learning project: an interactive geography quiz about Romania.
 
 ## Features
 
-- Offers both county-seat municipality questions and reverse questions that ask the county from its county-seat municipality.
-- Lets players pass and reveal a hidden hint with the answer’s first letter and word count.
+- Offers county-seat municipality questions, reverse county questions, and a Europe capitals quiz with two answer choices per question.
+- Lets players pass in all games; county quizzes also have a hidden first-letter and word-count hint.
 - Tracks the round time and score.
 - Saves completed rounds by game mode to a SQLite leaderboard, ranked by points and then fastest time; scores show both points and percentage.
 - Stores each completed run separately, so identical player names never overwrite or merge scores.
 - Shows each mode’s top ten scores on the leaderboard page and beside the finished game.
 - Supports Romanian and English, plus dark and light themes.
 - Provides a feedback form on the Contact page and after each game; it opens a prefilled email draft without collecting or storing an email address.
-- Lists Guess the Flag and Europe Map (silent map) as upcoming games.
+- Lists a feedback form on the Contact page and after each game; it opens a prefilled email draft without collecting or storing an email address.
 
 ## Run locally
 
