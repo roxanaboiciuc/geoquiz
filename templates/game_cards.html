@@ -17,4 +17,30 @@
         <p>{{ t.europe_quiz_description }}</p>
         <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
     </a>
+    <a class="game-card" href="{{ url_for('quiz', mode='europe_country') }}">
+        <span class="game-icon"><i class="fa-solid fa-earth-europe"></i></span>
+        <h2>{{ t.game_europe_country }}</h2>
+        <p>{{ t.europe_country_description }}</p>
+        <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+</section>
+<section class="coming-games-section">
+    <h2>{{ t.more_games }}</h2>
+    <div class="game-grid coming-games-grid">
+        <article class="game-card coming-soon">
+            <span class="game-icon"><i class="fa-solid fa-flag"></i></span>
+            <h2>{{ t.guess_flag }}</h2>
+            <span class="coming-label">{{ t.coming_soon }}</span>
+        </article>
+        <article class="game-card coming-soon">
+            <span class="game-icon"><i class="fa-solid fa-map"></i></span>
+            <h2>{{ t.europe_map }}</h2>
+            <span class="coming-label">{{ t.coming_soon }}</span>
+        </article>
+        <article class="game-card coming-soon">
+            <span class="game-icon"><i class="fa-solid fa-landmark"></i></span>
+            <h2>{{ t.eu_federation }}</h2>
+            <span class="coming-label">{{ t.coming_soon }}</span>
+        </article>
+    </div>
 </section>
