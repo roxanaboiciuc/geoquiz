@@ -104,9 +104,7 @@ button[type="submit"]:hover { transform:translateY(-1px); }
 @media(max-width:850px) { .finish-layout { grid-template-columns:1fr; } }
 @media(max-width:560px) { .answer-actions { flex-direction:column; } .answer-actions .pass-button { width:100%; } .leaderboard-panel { padding:16px 12px; } .leaderboard-row { grid-template-columns:22px minmax(0,1fr) 43px 32px 42px; gap:5px; padding:9px 5px; font-size:.75rem; } }
 
-.active-games-grid,.more-games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.more-games-section { margin-top:42px; }
-.more-games-section>h2 { margin:0 0 18px; font-size:clamp(1.25rem,2.4vw,1.7rem); }
+.active-games-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .leaderboard-tabs { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 20px; }
 .leaderboard-tabs a { padding:9px 13px; border:1px solid var(--card-border); border-radius:999px; color:var(--text); background:rgba(255,255,255,.035); text-decoration:none; font-size:.84rem; font-weight:650; }
 .leaderboard-tabs a.active,.leaderboard-tabs a:hover { border-color:var(--accent); color:var(--accent); background:rgba(130,150,190,.12); }
@@ -121,4 +119,14 @@ button[type="submit"]:hover { transform:translateY(-1px); }
 .feedback-notice { margin:0; }
 .feedback-status { min-height:1em; margin:0; }
 .contact-fallback a { color:var(--accent); }
-@media(max-width:700px) { .active-games-grid,.more-games-grid { grid-template-columns:1fr; } }
+@media(max-width:700px) { .active-games-grid { grid-template-columns:1fr; } }
+
+.choice-fieldset { min-width:0; margin:0; padding:0; border:0; }
+.choice-fieldset legend { margin-bottom:8px; color:var(--muted-text); font-weight:600; }
+.choice-instruction { margin:0 0 4px; color:var(--muted-text); font-size:.9rem; }
+.choice-options { display:grid; gap:10px; }
+.choice-option { display:flex; align-items:center; gap:12px; padding:14px 16px; border:1px solid var(--card-border); border-radius:12px; color:var(--text); background:var(--background); cursor:pointer; transition:border-color 150ms ease,background 150ms ease,box-shadow 150ms ease; }
+.choice-option:hover { border-color:var(--accent); background:rgba(130,150,190,.08); }
+.choice-option:has(input:checked) { border-color:var(--accent); background:rgba(130,150,190,.14); box-shadow:0 0 0 2px rgba(130,150,190,.1); }
+.answer-form .choice-option input[type="radio"] { flex:none; width:18px; height:18px; margin:0; padding:0; border:0; accent-color:var(--accent); background:transparent; }
+.choice-option span { font-weight:600; }
