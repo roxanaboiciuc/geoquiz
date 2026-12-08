@@ -104,7 +104,10 @@ button[type="submit"]:hover { transform:translateY(-1px); }
 @media(max-width:850px) { .finish-layout { grid-template-columns:1fr; } }
 @media(max-width:560px) { .answer-actions { flex-direction:column; } .answer-actions .pass-button { width:100%; } .leaderboard-panel { padding:16px 12px; } .leaderboard-row { grid-template-columns:22px minmax(0,1fr) 43px 32px 42px; gap:5px; padding:9px 5px; font-size:.75rem; } }
 
-.active-games-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.active-games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.coming-games-section { margin-top:42px; }
+.coming-games-section>h2 { margin:0 0 16px; font-size:1.35rem; }
+.coming-games-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .leaderboard-tabs { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 20px; }
 .leaderboard-tabs a { padding:9px 13px; border:1px solid var(--card-border); border-radius:999px; color:var(--text); background:rgba(255,255,255,.035); text-decoration:none; font-size:.84rem; font-weight:650; }
 .leaderboard-tabs a.active,.leaderboard-tabs a:hover { border-color:var(--accent); color:var(--accent); background:rgba(130,150,190,.12); }
