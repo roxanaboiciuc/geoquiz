@@ -22,7 +22,7 @@ DATABASE_PATH = Path(
         str(Path(app.instance_path) / "leaderboard.sqlite3")
     )
 )
-GAME_MODES = {"county_to_capital", "capital_to_county", "europe_capital"}
+GAME_MODES = {"county_to_capital", "capital_to_county", "europe_capital", "europe_country"}
 
 
 def get_db_connection():
@@ -181,6 +181,11 @@ TRANSLATIONS = {
         "game_county_to_capital": "Județ → Reședință",
         "game_capital_to_county": "Reședință → Județ",
         "game_europe_capital": "Capitale europene",
+        "game_europe_country": "Țări europene după capitală",
+        "intro_europe_reverse": "Vei primi capitala și vei alege țara corectă dintre două variante.",
+        "ask_europe_reverse": "Cărei țări îi aparține capitala",
+        "europe_country_description": "Alege țara corectă dintre două variante.",
+        "eu_federation": "Quiz despre federația Uniunii Europene",
         "intro_europe": "Vei primi numele fiecărei țări europene și vei alege capitala corectă dintre două variante.",
         "start_title_europe": "Testează-ți cunoștințele despre capitalele Europei",
         "ask_europe": "Care este capitala țării",
@@ -245,6 +250,11 @@ TRANSLATIONS = {
         "game_county_to_capital": "County → County seat",
         "game_capital_to_county": "County seat → County",
         "game_europe_capital": "Europe Countries → Capitals",
+        "game_europe_country": "European Capitals → Countries",
+        "intro_europe_reverse": "You’ll see a capital and choose the correct country from two options.",
+        "ask_europe_reverse": "Which country has the capital",
+        "europe_country_description": "Choose the correct country from two options.",
+        "eu_federation": "European Union Aderation quiz",
         "intro_europe": "You’ll see each European country and choose its capital from two options.",
         "start_title_europe": "Test your knowledge of European capitals",
         "ask_europe": "What is the capital of",
@@ -354,9 +364,11 @@ def quiz():
             player_name = request.form.get("player_name", "").strip()[:32]
 
             if player_name:
-                question_data = europe_data if game_mode == "europe_capital" else counties_data
+                question_data = europe_data if game_mode in {"europe_capital", "europe_country"} else counties_data
                 county_order = list(range(len(question_data)))
                 random.shuffle(county_order)
+                if game_mode in {"europe_capital", "europe_country"}:
+                    county_order = county_order[:15]
 
                 session["player_name"] = player_name
                 session.pop("pending_game_mode", None)
@@ -373,8 +385,8 @@ def quiz():
 
         language = session.get("language", "ro")
         translations = TRANSLATIONS.get(language, TRANSLATIONS["ro"])
-        if game_mode == "europe_capital":
-            intro = translations["intro_europe"]
+        if game_mode in {"europe_capital", "europe_country"}:
+            intro = translations["intro_europe_reverse"] if game_mode == "europe_country" else translations["intro_europe"]
             start_title = translations["start_title_europe"]
         elif game_mode == "county_to_capital":
             intro = translations["intro"]
@@ -427,12 +439,17 @@ def quiz():
     language = session.get("language", "ro")
     translations = TRANSLATIONS.get(language, TRANSLATIONS["ro"])
 
-    if game_mode == "europe_capital":
+    if game_mode in {"europe_capital", "europe_country"}:
         current_item = europe_data[county_order[current_question]]
         question_label = current_item["Country"]
-        prompt = translations["ask_europe"]
-        question_clue = current_item["Country"]
-        correct_answer = current_item["Capital"]
+        if game_mode == "europe_capital":
+            prompt = translations["ask_europe"]
+            question_clue = current_item["Country"]
+            correct_answer = current_item["Capital"]
+        else:
+            prompt = translations["ask_europe_reverse"]
+            question_clue = current_item["Capital"]
+            correct_answer = current_item["Country"]
         answer_placeholder = ""
     else:
         current_item = counties_data[county_order[current_question]]
@@ -471,12 +488,13 @@ def quiz():
 
     choices = []
     hint = None
-    if game_mode == "europe_capital":
+    if game_mode in {"europe_capital", "europe_country"}:
+        option_key = "Country" if game_mode == "europe_country" else "Capital"
         if session.get("choice_options_question") != current_question:
             alternatives = [
-                item["Capital"]
+                item[option_key]
                 for item in europe_data
-                if normalize_text(item["Capital"]) != normalize_text(correct_answer)
+                if normalize_text(item[option_key]) != normalize_text(correct_answer)
             ]
             wrong_option = random.choice(alternatives)
             options = [correct_answer, wrong_option]
