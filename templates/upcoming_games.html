@@ -1,0 +1,17 @@
+<section class="upcoming-games-grid game-grid" aria-label="{{ 'Upcoming games' if session.get('language', 'ro') == 'en' else 'Jocuri viitoare' }}">
+    <article class="game-card coming-soon">
+        <span class="game-icon"><i class="fa-solid fa-flag"></i></span>
+        <h2>{{ t.guess_flag }}</h2>
+        <span class="coming-label">{{ t.coming_soon }}</span>
+    </article>
+    <article class="game-card coming-soon">
+        <span class="game-icon"><i class="fa-solid fa-map"></i></span>
+        <h2>{{ t.europe_map }}</h2>
+        <span class="coming-label">{{ t.coming_soon }}</span>
+    </article>
+    <article class="game-card coming-soon">
+        <span class="game-icon"><i class="fa-solid fa-landmark"></i></span>
+        <h2>{{ t.eu_federation }}</h2>
+        <span class="coming-label">{{ t.coming_soon }}</span>
+    </article>
+</section>
