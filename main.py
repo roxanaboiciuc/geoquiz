@@ -531,7 +531,11 @@ def restart():
     game_mode = request.form.get("game_mode", "county_to_capital")
     if game_mode not in GAME_MODES:
         game_mode = "county_to_capital"
+    language = session.get("language", "ro")
+    theme = session.get("theme", "dark")
     session.clear()
+    session["language"] = language
+    session["theme"] = theme
     return redirect(url_for("quiz", mode=game_mode))
 
 
