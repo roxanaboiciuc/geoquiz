@@ -1,0 +1,37 @@
+<section class="more-games-section" aria-labelledby="more-games-title">
+    <h2 id="more-games-title">{{ t.play_more_games }}</h2>
+    <div class="game-grid more-games-grid">
+        {% if game_mode != 'county_to_capital' %}
+        <a class="game-card" href="{{ url_for('quiz', mode='county_to_capital') }}">
+            <span class="game-icon"><i class="fa-solid fa-location-dot"></i></span>
+            <h3>{{ t.game_county_to_capital }}</h3>
+            <p>{{ 'Guess the county-seat municipality' if session.get('language', 'ro') == 'en' else 'Ghicește reședința județului' }}</p>
+            <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        {% endif %}
+        {% if game_mode != 'capital_to_county' %}
+        <a class="game-card" href="{{ url_for('quiz', mode='capital_to_county') }}">
+            <span class="game-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+            <h3>{{ t.game_capital_to_county }}</h3>
+            <p>{{ 'Guess the county from its county-seat municipality' if session.get('language', 'ro') == 'en' else 'Ghicește județul după reședință' }}</p>
+            <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        {% endif %}
+        {% if game_mode != 'europe_capital' %}
+        <a class="game-card" href="{{ url_for('quiz', mode='europe_capital') }}">
+            <span class="game-icon"><i class="fa-solid fa-earth-europe"></i></span>
+            <h3>{{ t.game_europe_capital }}</h3>
+            <p>{{ t.europe_quiz_description }}</p>
+            <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        {% endif %}
+        {% if game_mode != 'europe_country' %}
+        <a class="game-card" href="{{ url_for('quiz', mode='europe_country') }}">
+            <span class="game-icon"><i class="fa-solid fa-earth-europe"></i></span>
+            <h3>{{ t.game_europe_country }}</h3>
+            <p>{{ t.europe_country_description }}</p>
+            <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        {% endif %}
+    </div>
+</section>
