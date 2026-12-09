@@ -1,6 +1,6 @@
 # GeoQuiz
 
-A Python learning project: an interactive geography quiz about Romania.
+A Python learning project: an interactive geography quiz about Romania and Europe.
 
 ## Features
 
