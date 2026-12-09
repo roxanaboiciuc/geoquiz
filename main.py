@@ -80,7 +80,7 @@ def load_leaderboard(game_mode, limit=10):
                    elapsed_seconds, completed_at
             FROM leaderboard
             WHERE game_mode = ?
-            ORDER BY score DESC, elapsed_seconds ASC, completed_at ASC, id ASC
+            ORDER BY score, elapsed_seconds DESC, completed_at desc, id ASC
             LIMIT ?
             """,
             (game_mode, limit),
