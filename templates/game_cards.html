@@ -24,23 +24,3 @@
         <span class="card-link">{{ 'Play' if session.get('language', 'ro') == 'en' else 'Joacă' }} <i class="fa-solid fa-arrow-right"></i></span>
     </a>
 </section>
-<section class="coming-games-section">
-    <h2>{{ t.more_games }}</h2>
-    <div class="game-grid coming-games-grid">
-        <article class="game-card coming-soon">
-            <span class="game-icon"><i class="fa-solid fa-flag"></i></span>
-            <h2>{{ t.guess_flag }}</h2>
-            <span class="coming-label">{{ t.coming_soon }}</span>
-        </article>
-        <article class="game-card coming-soon">
-            <span class="game-icon"><i class="fa-solid fa-map"></i></span>
-            <h2>{{ t.europe_map }}</h2>
-            <span class="coming-label">{{ t.coming_soon }}</span>
-        </article>
-        <article class="game-card coming-soon">
-            <span class="game-icon"><i class="fa-solid fa-landmark"></i></span>
-            <h2>{{ t.eu_federation }}</h2>
-            <span class="coming-label">{{ t.coming_soon }}</span>
-        </article>
-    </div>
-</section>
