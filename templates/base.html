@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}GeoQuiz{% endblock %}</title>
+    <title>{% block title %}GeoQuiz{% endblock %} — Created in Python</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
     <header class="site-header">
         <div class="brand-group">
             <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-            <a class="brand" href="{{ url_for('home') }}" aria-label="GeoQuiz home"><img src="{{ url_for('static', filename='images/geoquiz-logo.png') }}" alt="" class="brand-logo"><span>GeoQuiz</span></a>
+            <a class="brand" href="{{ url_for('home') }}" aria-label="GeoQuiz — Created in Python"><img src="{{ url_for('static', filename='images/geoquiz-logo.png') }}" alt="" class="brand-logo"><span class="brand-name">GeoQuiz</span><small class="brand-tagline">Created in Python</small></a>
         </div>
         <div class="header-actions">
             <form action="{{ url_for('set_language') }}" method="post" class="language-form">
