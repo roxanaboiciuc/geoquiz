@@ -12,7 +12,8 @@ button,input,textarea { font:inherit; }
 .brand-group,.header-actions { display:flex; align-items:center; gap:16px; }
 .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:750; letter-spacing:-.04em; font-size:1.2rem; }
 .brand-logo { display:block; width:42px; height:38px; object-fit:contain; }
-.brand span { color:var(--muted-text); font-weight:500; }
+.brand-name { color:var(--muted-text); font-weight:500; }
+.brand-tagline { color:var(--muted-text); font-size:.62rem; font-weight:500; letter-spacing:0; margin-left:2px; padding-left:12px; border-left:1px solid var(--border); white-space:nowrap; }
 .icon-button,.language-button { display:grid; place-items:center; width:40px; height:40px; margin:0; padding:0; border:1px solid var(--card-border); border-radius:50%; color:var(--text); background:transparent; appearance:none; cursor:pointer; }
 .header-actions form { display:grid; place-items:center; }
 .language-button { display:flex; align-items:center; justify-content:center; gap:4px; width:64px; min-width:64px; padding:0 8px; border-radius:10px; font-size:.74rem; font-weight:700; line-height:1; text-align:center; white-space:nowrap; }
@@ -71,7 +72,7 @@ button[type="submit"]:hover { transform:translateY(-1px); }
 .contact-list-footer a { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--card-border); border-radius:50%; color:var(--muted-text); background:var(--panel); text-decoration:none; transition:color 150ms ease,border-color 150ms ease,transform 150ms ease; }
 .contact-list-footer a:hover { color:var(--accent); border-color:var(--accent); transform:translateY(-2px); }
 @media(max-width:700px) { .game-grid { grid-template-columns:1fr; } .game-card { min-height:170px; } }
-@media(max-width:560px) { .content { padding:24px 18px 36px; } .progress-row { flex-direction:column; gap:6px; } .quiz-card { margin:4px auto; } }
+@media(max-width:560px) { .brand-tagline { display:none; } .content { padding:24px 18px 36px; } .progress-row { flex-direction:column; gap:6px; } .quiz-card { margin:4px auto; } }
 
 .answer-actions { display:flex; gap:12px; }
 .answer-actions button[type="submit"] { flex:1; }
