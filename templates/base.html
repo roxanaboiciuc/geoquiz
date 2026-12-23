@@ -27,6 +27,7 @@
     <nav class="side-menu" id="side-menu" aria-label="Main menu" aria-hidden="true">
         <a href="{{ url_for('about') }}">{{ 'About me' if session.get('language', 'ro') == 'en' else 'Despre mine' }}</a>
         <a href="{{ url_for('games') }}">{{ 'Games' if session.get('language', 'ro') == 'en' else 'Jocuri' }}</a>
+        <a href="{{ url_for('xmas_games') }}">{{ 'Xmas Games' if session.get('language', 'ro') == 'en' else 'Jocuri de Crăciun' }}</a>
         <a href="{{ url_for('leaderboard') }}">{{ 'Leaderboard' if session.get('language', 'ro') == 'en' else 'Clasament' }}</a>
         <a href="{{ url_for('contact') }}">{{ 'Contact' if session.get('language', 'ro') == 'en' else 'Contact' }}</a>
     </nav>
