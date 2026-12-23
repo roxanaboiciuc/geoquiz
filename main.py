@@ -308,6 +308,11 @@ def games():
     return render_template("games.html")
 
 
+@app.route("/xmas-games")
+def xmas_games():
+    return render_template("xmas_games.html")
+
+
 @app.route("/about")
 def about():
     english = session.get("language", "ro") == "en"
